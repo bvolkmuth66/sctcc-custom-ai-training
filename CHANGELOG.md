@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-16 (interview guidance)
+
+- Intake app: "Questions to ask" panel in every section (starts open, collapsible) with Add to open questions; "Need ideas?" list of common AI uses by department in section 4; Terms glossary button; example answers behind each field's (i) button.
+- New fields (schema 1.1.0): systems the AI may need to reach and connection details (section 3), and systems each process uses (section 4). Customer, financial, HR, or regulated systems add a data-permissions flag to the follow-up summary.
+- First real migration: 1.0.0 drafts upgrade to 1.1.0 on load.
+- Guidance wording lives in `apps/intake/intake-guidance.js`.
+
 ## 2026-12-16
 
 - Phase 1: Client Training Intake app (`apps/intake/`), built to the approved design spec.

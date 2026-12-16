@@ -10,6 +10,7 @@
 | D5 | 2026-12-15 | Intake status values: Draft, Needs Follow-up, Intake Complete. None of them means manager approval. | Brian (spec approval) |
 | D6 | 2026-12-15 | Optional management handoff fields (reviewer, review date, assigned instructor, notes) on the review screen; the PDF prints blank lines when empty. | Brian (spec approval) |
 | D7 | 2026-12-15 | Neutral, accessible placeholder palette until SCTCC supplies approved colors and logo. | Brian (spec approval) |
+| D9 | 2026-12-16 | Add interview guidance for intake staff without AI background (change proposal 1): question panels per section that start open and can be collapsed, with Add to open questions; ideas by department; systems-the-AI-may-reach checklists (schema 1.1.0) with a data-permissions flag; a Terms glossary; example answers behind each field's (i) button, opened by click, tap, or keyboard (not hover). | Brian |
 | D8 | 2026-12-15 | Plain scripts with no build step, no external libraries, and no CDN; the app works from a local folder or GitHub Pages. | Brian (spec approval) |
 
 ## Open questions
@@ -18,6 +19,7 @@
 | --- | --- | --- |
 | Q1 | Does SCTCC Continuing Education already issue engagement or contract numbers? If so, the intake should use them and the `AI-YYYY-NNN` example should be removed. | Open |
 | Q2 | Who is the default intake preparer, or is it always typed in? (Currently typed in.) | Open |
+| Q4 | Should someone at SCTCC review the wording of the suggested questions (in `apps/intake/intake-guidance.js`) before use with clients? | Open |
 | Q3 | Which SCTCC records-retention rules and approved storage location should the user guide cite? | Open |
 
 The full Phase 1 design specification is kept as a Claude Doc: "Client Training Intake application design spec" (approved 2026-12-15).

@@ -238,3 +238,21 @@ legend { padding: 0; margin-bottom: 0.35rem; display: flex; flex-wrap: wrap; ali
 
 .print-only { display: none; }
 .table-wrap { overflow-x: auto; max-width: 100%; }
+
+/* ---------- interview guidance ---------- */
+.guide { border: 2px solid var(--brand); background: var(--brand-tint); border-radius: var(--radius); padding: 0.75rem 1rem; margin: 1rem 0 1.5rem; max-width: 46rem; }
+.guide-head { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; justify-content: space-between; }
+.guide-head h3 { margin: 0; }
+.guide-toggle { min-height: 2.25rem; padding: 0.25rem 0.8rem; font-size: 0.9rem; border-width: 1px; background: var(--paper); color: var(--brand); }
+.guide-list { margin: 0.5rem 0 0; padding-left: 1.4rem; display: grid; gap: 0.5rem; }
+.guide-list li { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; align-items: center; justify-content: space-between; }
+.guide-q { flex: 1 1 18rem; }
+.guide-list button.small { min-height: 2rem; font-size: 0.85rem; }
+.ideas { margin: 0 0 1.5rem; max-width: 46rem; }
+.ideas .table-wrap { margin-top: 0.5rem; }
+.help p { margin: 0 0 0.35rem; }
+.help p:last-child { margin-bottom: 0; }
+.help .example { font-style: italic; }
+.terms dt { font-weight: 700; margin-top: 0.6rem; }
+.terms dd { margin: 0.1rem 0 0; }
+.help-toggle span { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; }

@@ -20,7 +20,7 @@
 (function (root) {
   'use strict';
 
-  var SCHEMA_VERSION = '1.0.0';
+  var SCHEMA_VERSION = '1.1.0';
   var RECORD_TYPE = 'client-intake';
   var LIMITS = { text: 200, longtext: 5000, email: 200, tel: 40, engagementId: 40, countRaw: 20, revisionNote: 500 };
 
@@ -55,6 +55,32 @@
   function followUpChosen(record) {
     var types = record.assessment && record.assessment.followUp && record.assessment.followUp.types;
     return Array.isArray(types) && types.some(function (t) { return t !== 'none' && t !== 'undecided'; });
+  }
+
+  /* Systems an AI tool may need to reach (schema 1.1.0). */
+  var SYSTEM_OPTIONS = opts([
+    ['email-calendar', 'Email and calendar'],
+    ['documents-files', 'Documents and file storage'],
+    ['crm-sales', 'CRM or sales system'],
+    ['customer-service', 'Customer service or ticketing'],
+    ['databases-reporting', 'Databases, spreadsheets, or reporting'],
+    ['erp-finance', 'ERP, finance, or purchasing'],
+    ['hr-payroll', 'HR or payroll'],
+    ['code-it', 'Code repositories or IT tools'],
+    ['web-research', 'Public websites or web research'],
+    ['operations-quality', 'Manufacturing, maintenance, or quality systems'],
+    ['industry-records', 'Industry records (health, legal, or similar)'],
+    ['none-chat-only', 'None (chat only)'],
+    ['other', 'Other'],
+    ['unknown', 'Unknown']
+  ]);
+  /* Picking any of these adds a data-permissions flag to the follow-up summary. */
+  var SENSITIVE_SYSTEMS = ['crm-sales', 'customer-service', 'erp-finance', 'hr-payroll', 'industry-records'];
+  var SENSITIVE_NOTE = 'These systems hold customer, financial, HR, or regulated data. Confirm data permissions with IT before planning exercises.';
+  function sensitiveNotes() {
+    var n = {};
+    SENSITIVE_SYSTEMS.forEach(function (v) { n[v] = SENSITIVE_NOTE; });
+    return n;
   }
 
   var KEY_QUESTION = 'What would you like employees to be able to do after training that they cannot do today, or cannot do consistently?';
@@ -140,6 +166,11 @@
           help: 'For example: file upload allowed, web search turned off, no image generation.' },
         { key: 'platform.integrations', label: 'Integrations in use', type: 'stateful', base: 'longtext', states: ['unknown', 'not-applicable'],
           help: 'For example Microsoft 365 or Google Workspace connections.' },
+        { key: 'platform.systemsAccess', label: 'Systems the AI may need to reach', type: 'multi',
+          exclusive: ['none-chat-only', 'unknown'], options: SYSTEM_OPTIONS, optionNotes: sensitiveNotes(),
+          help: 'Many AI tools can connect to other company systems, such as reading email or files, or looking up records. These connections affect licensing, IT approval, and what data the training can use. Check every system the client hopes the AI will work with, even if it is not connected yet.' },
+        { key: 'platform.systemsNotes', label: 'Connection details', type: 'longtext',
+          help: 'Name the products (for example Outlook, SharePoint, Salesforce), say whether the AI is already connected to them, and who approves access.' },
         { key: 'platform.itRestrictions', label: 'IT restrictions', type: 'stateful', base: 'longtext', states: ['unknown'] },
         { key: 'platform.sandboxAvailable', label: 'Sandbox / test environment available', type: 'choice',
           options: opts([['yes', 'Yes'], ['no', 'No'], ['unknown', 'Unknown']]) },
@@ -170,6 +201,8 @@
             { key: 'aiOpportunities', label: 'Opportunities for AI assistance', type: 'longtext' },
             { key: 'desiredOutcome', label: 'Desired improvement or observable outcome', type: 'longtext' },
             { key: 'toolsDependencies', label: 'Existing tools / systems and dependencies', type: 'longtext' },
+            { key: 'systems', label: 'Systems this process uses', type: 'multi',
+              exclusive: ['none-chat-only', 'unknown'], options: SYSTEM_OPTIONS, optionNotes: sensitiveNotes() },
             { key: 'restrictions', label: 'Restrictions', type: 'multi',
               options: opts([['confidential-data', 'Confidential data'], ['regulated-data', 'Regulated data'], ['human-review-required', 'Human review required'], ['no-client-data-in-ai', 'No client data in AI tools'], ['other', 'Other']]) },
             { key: 'restrictionNotes', label: 'Restriction notes', type: 'longtext' },
@@ -536,6 +569,8 @@
     LIMITS: LIMITS,
     STATUS_OPTIONS: STATUS_OPTIONS,
     STATE_LABELS: STATE_LABELS,
+    SYSTEM_OPTIONS: SYSTEM_OPTIONS,
+    SENSITIVE_SYSTEMS: SENSITIVE_SYSTEMS,
     SECTIONS: SECTIONS,
     HANDOFF_FIELDS: HANDOFF_FIELDS,
     KEY_QUESTION: KEY_QUESTION,

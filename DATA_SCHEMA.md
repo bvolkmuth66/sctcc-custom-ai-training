@@ -6,7 +6,7 @@ JSON is the editable source of truth for every record. A PDF is a read-only snap
 
 | Field | Type | Notes |
 | --- | --- | --- |
-| `schemaVersion` | string | `MAJOR.MINOR.PATCH`, currently `1.0.0` for intake |
+| `schemaVersion` | string | `MAJOR.MINOR.PATCH`, currently `1.1.0` for intake |
 | `recordType` | string | `client-intake` (Phase 1) or `course-proposal` (Phase 2) |
 | `classification` | string | `internal` for every intake record |
 | `engagementId` | string | Typed by hand, 3–40 letters, digits, `-` or `_`. Shared across intake, proposal, PDFs |
@@ -16,10 +16,12 @@ JSON is the editable source of truth for every record. A PDF is a read-only snap
 | `status` | string | Intake: `draft`, `needs-follow-up`, `intake-complete` |
 | `revisionHistory` | array | `{ revision, savedAt, savedBy, note }`, up to 500 entries |
 
-## Client intake record (schema 1.0.0)
+## Client intake record (schema 1.1.0)
 
 - Formal schema: [`shared/schemas/client-intake.schema.json`](shared/schemas/client-intake.schema.json) (JSON Schema 2020-12). It is **generated** from [`apps/intake/intake-fields.js`](apps/intake/intake-fields.js) by `node tests/tools/generate-schema.js`; the unit tests fail if it is out of date.
 - Example: [`tests/synthetic-fixtures/intake-full-valid.json`](tests/synthetic-fixtures/intake-full-valid.json).
+
+Schema 1.1.0 (2026-12-16) added `platform.systemsAccess` (systems the AI may need to reach), `platform.systemsNotes`, and `processes[].systems`. Files saved as 1.0.0 are upgraded automatically on load.
 
 Top-level objects: `client`, `audience`, `platform`, `processes` (array), `objectives`, `logistics`, `considerations`, `assessment`, `handoff`.
 
@@ -44,7 +46,7 @@ A loaded file is untrusted. Before anything on screen changes, the app checks: `
 ## Versioning and migration
 
 - **MAJOR** change: older apps cannot read the file; the app asks the user to update.
-- **MINOR** change: only adds optional fields. Older files are upgraded by step functions in [`shared/utilities/migrate.js`](shared/utilities/migrate.js) (`"1.0"` upgrades 1.0 → 1.1, and so on). A file from a newer minor version loads with a notice, and unrecognized fields are dropped.
+- **MINOR** change: only adds optional fields. Older files are upgraded by step functions in [`shared/utilities/migrate.js`](shared/utilities/migrate.js), keyed by record type and the version they upgrade from (`migrations['client-intake']['1.0']` upgrades 1.0 → 1.1). A file from a newer minor version loads with a notice, and unrecognized fields are dropped.
 - **PATCH**: no data change.
 
 Each new migration needs a fixture and a unit test.

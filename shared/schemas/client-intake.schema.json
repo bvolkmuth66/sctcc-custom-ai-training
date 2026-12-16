@@ -13,7 +13,7 @@
     "schemaVersion": {
       "type": "string",
       "pattern": "^\\d+\\.\\d+\\.\\d+$",
-      "const": "1.0.0"
+      "const": "1.1.0"
     },
     "recordType": {
       "const": "client-intake"
@@ -441,6 +441,34 @@
           },
           "title": "Integrations in use"
         },
+        "systemsAccess": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "email-calendar",
+              "documents-files",
+              "crm-sales",
+              "customer-service",
+              "databases-reporting",
+              "erp-finance",
+              "hr-payroll",
+              "code-it",
+              "web-research",
+              "operations-quality",
+              "industry-records",
+              "none-chat-only",
+              "other",
+              "unknown"
+            ]
+          },
+          "title": "Systems the AI may need to reach"
+        },
+        "systemsNotes": {
+          "type": "string",
+          "maxLength": 5000,
+          "title": "Connection details"
+        },
         "itRestrictions": {
           "type": "object",
           "additionalProperties": false,
@@ -571,6 +599,29 @@
             "type": "string",
             "maxLength": 5000,
             "title": "Existing tools / systems and dependencies"
+          },
+          "systems": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "email-calendar",
+                "documents-files",
+                "crm-sales",
+                "customer-service",
+                "databases-reporting",
+                "erp-finance",
+                "hr-payroll",
+                "code-it",
+                "web-research",
+                "operations-quality",
+                "industry-records",
+                "none-chat-only",
+                "other",
+                "unknown"
+              ]
+            },
+            "title": "Systems this process uses"
           },
           "restrictions": {
             "type": "array",
