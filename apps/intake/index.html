@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Blocks all network use and inline code: form contents can never be sent anywhere. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Client Training Intake | SCTCC Continuing Education</title>
+  <link rel="stylesheet" href="../../shared/styles/base.css">
+  <link rel="stylesheet" href="../../shared/styles/print.css" media="print">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the form</a>
+  <header class="app-header">
+    <div class="brand">
+      <p class="brand-org">SCTCC Continuing Education</p>
+      <h1 class="brand-app">Client Training Intake</h1>
+    </div>
+    <div class="toolbar" role="toolbar" aria-label="Draft actions">
+      <span id="save-state" class="save-state"></span>
+      <button type="button" id="btn-new" class="secondary">New intake</button>
+      <button type="button" id="btn-load" class="secondary">Load Draft</button>
+      <button type="button" id="btn-save" class="primary">Save Draft</button>
+      <button type="button" id="btn-print" class="secondary">Print / Save as PDF</button>
+    </div>
+  </header>
+  <div class="layout">
+    <nav id="section-nav" class="section-nav" aria-label="Intake sections" hidden></nav>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <div id="live" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  <input type="file" id="load-input" class="visually-hidden" accept=".json,application/json" tabindex="-1" aria-hidden="true">
+  <noscript><p class="panel">This form needs JavaScript turned on. It runs entirely in your browser.</p></noscript>
+
+  <script src="../../shared/utilities/dom.js"></script>
+  <script src="../../shared/utilities/file-io.js"></script>
+  <script src="../../shared/utilities/migrate.js"></script>
+  <script src="../../shared/utilities/validate.js"></script>
+  <script src="intake-fields.js"></script>
+  <script src="intake.js"></script>
+</body>
+</html>

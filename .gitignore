@@ -9,3 +9,6 @@ exports/
 
 .DS_Store
 Thumbs.db
+
+# Test output (PDFs and screenshots from synthetic records)
+tests/output/
