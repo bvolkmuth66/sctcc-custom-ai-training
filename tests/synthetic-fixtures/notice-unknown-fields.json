@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "recordType": "client-intake",
   "classification": "internal",
   "engagementId": "TEST-2026-005",
@@ -95,6 +95,12 @@
       "value": "Microsoft 365",
       "state": "answered"
     },
+    "systemsAccess": [
+      "email-calendar",
+      "documents-files",
+      "erp-finance"
+    ],
+    "systemsNotes": "Outlook and SharePoint through Microsoft 365. Inventory system (ERP) is not connected; IT lead approves access.",
     "itRestrictions": {
       "value": "No customer account numbers in prompts.",
       "state": "answered"
@@ -120,6 +126,11 @@
       "aiOpportunities": "Draft the summary from a sanitized table.",
       "desiredOutcome": "Summary drafted in under 30 minutes and checked by a person.",
       "toolsDependencies": "Excel, Outlook",
+      "systems": [
+        "databases-reporting",
+        "erp-finance",
+        "email-calendar"
+      ],
       "restrictions": [
         "human-review-required"
       ],
@@ -144,6 +155,10 @@
       "aiOpportunities": "Draft and refine replies.",
       "desiredOutcome": "Consistent, professional replies.",
       "toolsDependencies": "Outlook",
+      "systems": [
+        "email-calendar",
+        "customer-service"
+      ],
       "restrictions": [
         "confidential-data",
         "no-client-data-in-ai"
@@ -169,6 +184,7 @@
       "aiOpportunities": "",
       "desiredOutcome": "",
       "toolsDependencies": "",
+      "systems": [],
       "restrictions": [],
       "restrictionNotes": "",
       "priority": "",

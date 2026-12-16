@@ -73,6 +73,8 @@ function full() {
     integrations: { value: 'Microsoft 365', state: 'answered' },
     itRestrictions: { value: 'No customer account numbers in prompts.', state: 'answered' },
     sandboxAvailable: 'no',
+    systemsAccess: ['email-calendar', 'documents-files', 'erp-finance'],
+    systemsNotes: 'Outlook and SharePoint through Microsoft 365. Inventory system (ERP) is not connected; IT lead approves access.',
     licensingFollowUp: { flag: true, note: 'Confirm which license staff will receive before training.' }
   });
   r.processes = [
@@ -81,15 +83,16 @@ function full() {
       inputs: 'Inventory spreadsheet export (description only).', outputs: 'Short summary email with items to reorder.',
       painPoints: 'Takes most of Monday morning.', aiOpportunities: 'Draft the summary from a sanitized table.',
       desiredOutcome: 'Summary drafted in under 30 minutes and checked by a person.', toolsDependencies: 'Excel, Outlook',
+      systems: ['databases-reporting', 'erp-finance', 'email-calendar'],
       restrictions: ['human-review-required'], restrictionNotes: '', priority: 'high',
       baseline: { value: 'About 3 hours per week, estimated by the manager.', state: 'answered' } },
     { id: fixId('proc'), order: 2, name: 'Customer email replies', roleTeam: 'Customer service', frequency: 'daily', frequencyNote: '',
       currentWorkflow: 'Staff write replies from scratch.', inputs: 'Customer questions (no real emails).', outputs: 'Professional reply drafts.',
       painPoints: 'Inconsistent tone.', aiOpportunities: 'Draft and refine replies.', desiredOutcome: 'Consistent, professional replies.',
-      toolsDependencies: 'Outlook', restrictions: ['confidential-data', 'no-client-data-in-ai'], restrictionNotes: 'Remove customer names before using AI.',
+      toolsDependencies: 'Outlook', systems: ['email-calendar', 'customer-service'], restrictions: ['confidential-data', 'no-client-data-in-ai'], restrictionNotes: 'Remove customer names before using AI.',
       priority: 'medium', baseline: { value: '', state: 'unknown' } },
     { id: fixId('proc'), order: 3, name: '', roleTeam: '', frequency: '', frequencyNote: '', currentWorkflow: '', inputs: '', outputs: '',
-      painPoints: '', aiOpportunities: '', desiredOutcome: '', toolsDependencies: '', restrictions: [], restrictionNotes: '', priority: '',
+      painPoints: '', aiOpportunities: '', desiredOutcome: '', toolsDependencies: '', systems: [], restrictions: [], restrictionNotes: '', priority: '',
       baseline: { value: '', state: '' } }
   ];
   Object.assign(r.objectives, {

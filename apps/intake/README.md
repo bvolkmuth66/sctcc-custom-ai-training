@@ -12,6 +12,7 @@ Phase 1 of the framework. A static page that an SCTCC intake person fills in dur
 | --- | --- |
 | `index.html` | Page shell and Content Security Policy (blocks all network use) |
 | `intake-fields.js` | Every field, label, option, limit, and required rule. Change fields here only. |
+| `intake-guidance.js` | Suggested questions, ideas by department, glossary terms, and example answers. Edit wording here. |
 | `intake.js` | Form rendering, navigation, review screen, report, save/load/print |
 | `../../shared/utilities/` | `dom.js`, `file-io.js`, `validate.js`, `migrate.js` (shared with the Phase 2 proposal app) |
 | `../../shared/styles/` | `base.css` (screen) and `print.css` (PDF) |

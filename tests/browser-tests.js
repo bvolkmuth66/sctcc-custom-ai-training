@@ -244,9 +244,54 @@ function serve() {
     const text = execFileSync('pdftotext', [pdf, '-']).toString();
     ['Follow-up summary', '1. Client information', '2. Training audience', '3. AI environment', '4. Business processes and use cases',
       '5. Training objectives', '6. Training logistics', '7. Additional considerations', '8. Training assessment and success measures',
-      'Management handoff', 'Revision history', 'Individual assessment results requested', 'Status: Intake Complete', 'Not for distribution']
+      'Management handoff', 'Revision history', 'Individual assessment results requested', 'Status: Intake Complete', 'Not for distribution',
+      'Systems the AI may need to', 'confirm data permissions with IT', 'Systems this process uses']
       .forEach((s) => assert.ok(text.indexOf(s) !== -1, 'missing: ' + s));
-    assert.ok(!/Save Draft|\bEdit\b|Clear selection|Report preview/.test(text), 'buttons should not print');
+    assert.ok(!/Save Draft|\bEdit\b|Clear selection|Report preview|Questions to ask|Add to open questions|Need ideas/.test(text), 'buttons and guidance should not print');
+  });
+
+  await test('G1', 'Question panels start open, collapse, and add questions to section 7', async () => {
+    await loadFixture(page, 'intake-partial-draft.json');
+    await closeDialog(page);
+    await page.evaluate(() => window.SCTCC.intakeApp.go('platform'));
+    const toggle = page.locator('.guide-toggle');
+    assert.strictEqual(await toggle.getAttribute('aria-expanded'), 'true');
+    assert.ok(await page.isVisible('.guide-list'));
+    const q = 'Which company systems should the AI be able to work with, such as email, files, your CRM, or databases?';
+    await page.click('button[aria-label="Add to open questions: ' + q + '"]');
+    assert.ok(await page.isDisabled('button[aria-label="Add to open questions: ' + q + '"]'));
+    const qs = await page.evaluate(() => window.SCTCC.intakeApp.getRecord().considerations.openQuestions.map((x) => [x.question, x.owner]));
+    assert.deepStrictEqual(qs, [[q, 'client']]);
+    await toggle.click();
+    assert.ok(!(await page.isVisible('.guide-list')));
+    await page.evaluate(() => window.SCTCC.intakeApp.go('considerations'));
+    assert.strictEqual(await page.inputValue('#f-considerations-openQuestions-0-question'), q);
+    await page.evaluate(() => window.SCTCC.intakeApp.go('platform'));
+    assert.strictEqual(await page.locator('.guide-toggle').getAttribute('aria-expanded'), 'false', 'collapsed state remembered');
+  });
+
+  await test('G2-G5', 'Ideas list, systems checklist with sensitive flag, terms, and examples', async () => {
+    await page.evaluate(() => window.SCTCC.intakeApp.go('processes'));
+    assert.ok(!(await page.isVisible('#ideas-body')));
+    await page.click('text=Need ideas? Common uses by department');
+    assert.ok((await page.locator('#ideas-body').innerText()).indexOf('Customer service') !== -1);
+    await page.evaluate(() => window.SCTCC.intakeApp.go('platform'));
+    await page.check('label:has-text("HR or payroll") >> xpath=preceding-sibling::input');
+    assert.ok(/Confirm data permissions with IT/.test(await page.locator('[data-path="platform.systemsAccess"] .option-notes').innerText()));
+    await page.check('label:has-text("None (chat only)") >> xpath=preceding-sibling::input');
+    assert.deepStrictEqual(await page.evaluate(() => window.SCTCC.intakeApp.getRecord().platform.systemsAccess), ['none-chat-only']);
+    await page.click('button[aria-label="Help: Connection details"]');
+    assert.ok(/Example: Wants it to read SharePoint/.test(await page.locator('#f-platform-systemsNotes-help').innerText()));
+    await page.click('#btn-terms');
+    assert.ok(/Hallucination/.test(await dialogText(page)));
+    await closeDialog(page);
+  });
+
+  await test('G6', 'A version 1.0.0 draft loads with an upgrade notice', async () => {
+    await loadFixture(page, 'legacy-v1.0.0-full.json');
+    assert.ok(/upgraded from schema 1.0.0 to 1.1.0/.test(await dialogText(page)));
+    await closeDialog(page);
+    assert.strictEqual(await page.evaluate(() => window.SCTCC.intakeApp.getRecord().schemaVersion), '1.1.0');
   });
 
   await test('T11', 'Unsaved-changes warning on leaving and before loading another draft', async () => {

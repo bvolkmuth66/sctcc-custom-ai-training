@@ -15,6 +15,7 @@
   var M = S.migrate;
   var el = S.dom.el;
   var clear = S.dom.clear;
+  var G = S.intakeGuidance || { QUESTIONS: {}, IDEAS: [], TERMS: [], EXAMPLES: {} };
 
   var state = {
     record: F.blankRecord(),
@@ -24,7 +25,8 @@
     touched: {},            /* path -> true once the user has left the field */
     checked: {},            /* section id -> true once checked by Next or Review */
     conditionals: [],       /* { node, def, item } for fields with showIf */
-    wrappers: {}            /* path -> field wrapper in the current view */
+    wrappers: {},           /* path -> field wrapper in the current view */
+    guideClosed: {}         /* section id -> true when its question panel is collapsed */
   };
 
   var main, nav, live, saveState;
@@ -228,13 +230,22 @@
     return el('span', { className: 'req' }, [el('span', { attrs: { 'aria-hidden': 'true' }, text: '* ' }), text]);
   }
 
-  function helpParts(def, id) {
-    if (!def.help) { return { button: null, panel: null }; }
-    var panel = el('p', { className: 'help', id: id + '-help', hidden: true, text: def.help });
+  function exampleFor(path) {
+    var key = String(path || '').replace(/\.\d+\./g, '.');
+    return Object.prototype.hasOwnProperty.call(G.EXAMPLES, key) ? G.EXAMPLES[key] : '';
+  }
+
+  function helpParts(def, id, path) {
+    var example = exampleFor(path);
+    if (!def.help && !example) { return { button: null, panel: null }; }
+    var panel = el('div', { className: 'help', id: id + '-help', hidden: true }, [
+      def.help ? el('p', { text: def.help }) : null,
+      example ? el('p', { className: 'example' }, [el('strong', { text: 'Example: ' }), example]) : null
+    ]);
     var button = el('button', {
       type: 'button', className: 'help-toggle',
-      attrs: { 'aria-expanded': 'false', 'aria-controls': id + '-help', 'aria-label': 'Help: ' + (def.label || '') }
-    }, [el('span', { attrs: { 'aria-hidden': 'true' }, text: '?' })]);
+      attrs: { 'aria-expanded': 'false', 'aria-controls': id + '-help', 'aria-label': (def.help ? 'Help' : 'Example') + ': ' + (def.label || '') }
+    }, [el('span', { attrs: { 'aria-hidden': 'true' }, text: 'i' })]);
     button.addEventListener('click', function () {
       var open = button.getAttribute('aria-expanded') === 'true';
       button.setAttribute('aria-expanded', open ? 'false' : 'true');
@@ -292,7 +303,7 @@
     }
     if (def.type === 'repeat') { return renderRepeat(def, path, wrapper); }
 
-    var help = helpParts(def, id);
+    var help = helpParts(def, id, path);
     var error = el('p', { className: 'field-error', id: id + '-error', hidden: true });
     var helpIds = help.panel ? [id + '-help'] : [];
     state.wrappers[path] = wrapper;
@@ -522,7 +533,7 @@
   function renderRepeat(def, path, wrapper) {
     var id = domId(path);
     var items = F.getPath(state.record, path);
-    var help = helpParts(def, id);
+    var help = helpParts(def, id, path);
     var fieldset = el('fieldset', { className: 'repeat' });
     fieldset.appendChild(el('legend', {}, [el('span', { className: 'legend-text', text: def.label }), help.button]));
     S.dom.append(fieldset, help.panel);
@@ -700,6 +711,9 @@
         el('p', { className: 'kq-text', text: '“' + section.keyQuestion + '”' })
       ]));
     }
+    var guide = renderGuide(section);
+    if (guide) { wrap.appendChild(guide); }
+    if (section.id === 'processes' && G.IDEAS.length) { wrap.appendChild(renderIdeas()); }
     if (section.warning) {
       wrap.appendChild(el('p', { className: 'banner-warning', attrs: { role: 'note' }, text: section.warning }));
     }
@@ -722,6 +736,87 @@
     });
     wrap.appendChild(el('div', { className: 'actions section-actions' }, [back, next]));
     main.appendChild(wrap);
+  }
+
+  /* ---------- interview guidance ---------- */
+
+  function hasOpenQuestion(text) {
+    return state.record.considerations.openQuestions.some(function (q) { return q.question.trim() === text; });
+  }
+
+  function addOpenQuestion(text, button) {
+    var list = state.record.considerations.openQuestions;
+    var def = F.fieldByKey('considerations.openQuestions');
+    if (hasOpenQuestion(text)) { announce('That question is already in the open questions.'); return; }
+    if (list.length >= def.max) { announce('The open questions list is full (' + def.max + ').'); return; }
+    var item = F.blankItem(def, list.length + 1);
+    item.question = text.slice(0, F.LIMITS.text);
+    item.owner = 'client';
+    list.push(item);
+    markDirty();
+    renderNav();
+    button.disabled = true;
+    button.textContent = 'Added to open questions';
+    announce('Added to open questions in section 7.');
+  }
+
+  function renderGuide(section) {
+    var questions = G.QUESTIONS[section.id] || [];
+    if (!questions.length) { return null; }
+    var bodyId = 'guide-' + section.id;
+    var open = !state.guideClosed[section.id];
+    var toggle = el('button', { type: 'button', className: 'guide-toggle', attrs: { 'aria-expanded': open ? 'true' : 'false', 'aria-controls': bodyId } },
+      [open ? 'Hide questions' : 'Show questions']);
+    var list = el('ol', { className: 'guide-list' });
+    questions.forEach(function (q) {
+      var add = el('button', { type: 'button', className: 'small', text: hasOpenQuestion(q) ? 'Added to open questions' : 'Add to open questions',
+        disabled: hasOpenQuestion(q), attrs: { 'aria-label': 'Add to open questions: ' + q } });
+      add.addEventListener('click', function () { addOpenQuestion(q, add); });
+      list.appendChild(el('li', {}, [el('span', { className: 'guide-q', text: q }), add]));
+    });
+    var body = el('div', { id: bodyId, hidden: !open }, [
+      el('p', { className: 'hint', text: 'Suggested questions. Use your own words. If the client cannot answer yet, add the question to the open questions list.' }),
+      list
+    ]);
+    toggle.addEventListener('click', function () {
+      var nowOpen = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', nowOpen ? 'true' : 'false');
+      toggle.textContent = nowOpen ? 'Hide questions' : 'Show questions';
+      body.hidden = !nowOpen;
+      state.guideClosed[section.id] = !nowOpen;
+    });
+    return el('section', { className: 'guide no-print', attrs: { 'aria-label': 'Questions to ask' } }, [
+      el('div', { className: 'guide-head' }, [el('h3', { text: 'Questions to ask' }), toggle]),
+      body
+    ]);
+  }
+
+  function renderIdeas() {
+    var bodyId = 'ideas-body';
+    var toggle = el('button', { type: 'button', className: 'guide-toggle', attrs: { 'aria-expanded': 'false', 'aria-controls': bodyId } }, ['Need ideas? Common uses by department']);
+    var table = el('table', { className: 'r-table' }, [
+      el('thead', {}, [el('tr', {}, [el('th', { attrs: { scope: 'col' }, text: 'Area' }), el('th', { attrs: { scope: 'col' }, text: 'Common AI uses' })])]),
+      el('tbody', {}, G.IDEAS.map(function (i) { return el('tr', {}, [el('td', { text: i.area }), el('td', { text: i.uses })]); }))
+    ]);
+    var body = el('div', { id: bodyId, hidden: true }, [
+      el('p', { className: 'hint', text: 'Use these to help the client think of their own tasks. Nothing here is filled in automatically.' }),
+      el('div', { className: 'table-wrap' }, [table])
+    ]);
+    toggle.addEventListener('click', function () {
+      var nowOpen = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', nowOpen ? 'true' : 'false');
+      body.hidden = !nowOpen;
+    });
+    return el('div', { className: 'ideas no-print' }, [toggle, body]);
+  }
+
+  function showTerms() {
+    var dl = el('dl', { className: 'terms' });
+    G.TERMS.forEach(function (t) {
+      dl.appendChild(el('dt', { text: t.term }));
+      dl.appendChild(el('dd', { text: t.def }));
+    });
+    showDialog({ title: 'Plain-language terms', body: [dl], buttons: [{ label: 'Close', value: 'ok' }] });
   }
 
   function focusField(path) {
@@ -967,6 +1062,14 @@
     if (docs.indexOf('individual-results') !== -1) { privacy.push('Individual assessment results requested: needs privacy review, authorization, and participant notice.'); }
     if (docs.indexOf('certificate-participation') !== -1 || docs.indexOf('certificate-completion') !== -1) { privacy.push('Certificate requested: subject to SCTCC approval; not promised.'); }
     if ((rec.assessment.successIndicators || []).indexOf('measurable-efficiency') !== -1) { privacy.push('Efficiency improvement requested: needs a valid baseline and follow-up data.'); }
+    var sensitive = (rec.platform.systemsAccess || []).slice();
+    rec.processes.forEach(function (p) { sensitive = sensitive.concat(p.systems || []); });
+    sensitive = sensitive.filter(function (v) { return F.SENSITIVE_SYSTEMS.indexOf(v) !== -1; });
+    if (sensitive.length) {
+      var names = [];
+      F.SYSTEM_OPTIONS.forEach(function (o) { if (sensitive.indexOf(o.value) !== -1) { names.push(o.label); } });
+      privacy.push('AI may need to reach systems with customer, financial, HR, or regulated data (' + names.join('; ') + '): confirm data permissions with IT before planning exercises.');
+    }
     var fu = rec.assessment.followUp.types || [];
     if (fu.some(function (t) { return t !== 'none' && t !== 'undecided'; })) { privacy.push('Follow-up evaluation requested: a proposed add-on, not included by default.'); }
 
@@ -1266,6 +1369,7 @@
     document.getElementById('btn-load').addEventListener('click', startLoad);
     document.getElementById('btn-print').addEventListener('click', startPrint);
     document.getElementById('btn-new').addEventListener('click', startNew);
+    document.getElementById('btn-terms').addEventListener('click', showTerms);
     renderSaveState();
     renderView(false);
   }

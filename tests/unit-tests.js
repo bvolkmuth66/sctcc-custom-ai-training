@@ -181,6 +181,31 @@ test('older minor version is upgraded step by step', () => {
   assert.strictEqual(res.record.addedIn11, true);
   assert.ok(/upgraded/.test(res.notices[0]));
 });
+test('real 1.0.0 -> 1.1.0 migration: legacy fixture loads with empty systems fields', () => {
+  const raw = load('legacy-v1.0.0-full.json');
+  assert.strictEqual(raw.schemaVersion, '1.0.0');
+  const mig = M.migrate(raw, F.SCHEMA_VERSION);
+  assert.strictEqual(mig.error, null);
+  assert.ok(/upgraded from schema 1.0.0 to 1.1.0/.test(mig.notices[0]));
+  const res = V.importRecord(mig.record, F);
+  assert.deepStrictEqual(res.errors, []);
+  assert.deepStrictEqual(res.dropped, []);
+  assert.deepStrictEqual(res.record.platform.systemsAccess, []);
+  assert.strictEqual(res.record.platform.systemsNotes, '');
+  assert.ok(res.record.processes.every((p) => Array.isArray(p.systems) && p.systems.length === 0));
+  assert.strictEqual(res.record.client.organizationName, raw.client.organizationName, 'existing answers kept');
+  assert.strictEqual(raw.schemaVersion, '1.0.0', 'input object not modified');
+});
+test('guidance file: every section has questions; examples point at real fields', () => {
+  const G = require('../apps/intake/intake-guidance.js');
+  F.SECTIONS.forEach((s) => assert.ok((G.QUESTIONS[s.id] || []).length >= 4, s.id));
+  Object.keys(G.EXAMPLES).forEach((k) => {
+    const parts = k.split('.');
+    const top = F.fieldByKey(k) || (F.fieldByKey(parts[0]) && F.fieldByKey(parts[0]).fields.find((f) => f.key === parts[1]));
+    assert.ok(top, 'example for unknown field ' + k);
+  });
+  G.QUESTIONS.processes.concat(G.QUESTIONS.platform).forEach((q) => assert.ok(q.length <= F.LIMITS.text, 'question too long for open questions: ' + q));
+});
 test('missing migration step is an error', () => {
   const res = M.migrate({ schemaVersion: '1.0.0' }, '1.2.0', { '1.0': (r) => r });
   assert.ok(/No upgrade/.test(res.error));

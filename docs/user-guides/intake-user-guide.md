@@ -12,10 +12,11 @@ For SCTCC intake staff. The app records what a client needs from customized work
 
 1. Choose **Start a new intake**.
 2. Work through the eight sections in any order using the list on the left. Each section shows its status: Not started, In progress, Complete, or Has issues.
-3. Press the **?** button beside a field for guidance and example questions.
-4. Use **Unknown**, **Not applicable**, or **Undecided** whenever the client does not know. These become follow-up items automatically.
-5. In section 4, ask the key question shown in the box, and add one entry per business process. Use **Move up / Move down** to put the most important first.
-6. **Next** checks the section. If something needs attention, a list appears at the top; you can fix it or choose **Continue anyway**.
+3. Use the **Questions to ask** box at the top of each section as an interview script. If the client can't answer a question yet, press **Add to open questions** next to it; it goes to section 7 and the PDF's follow-up summary. Use **Hide questions** to collapse the box.
+4. Press the **i** button beside a field for guidance and an example answer. Press **Terms** in the header for plain-language definitions (edition, license, connector, hallucination, and more).
+5. Use **Unknown**, **Not applicable**, or **Undecided** whenever the client does not know. These become follow-up items automatically.
+6. In section 3, check every system the client hopes the AI will work with (email, files, CRM, databases, and so on), even if it isn't connected yet. In section 4, ask the key question shown in the box, and add one entry per business process. If the client is stuck, open **Need ideas?** for common uses by department. Use **Move up / Move down** to put the most important first.
+7. **Next** checks the section. If something needs attention, a list appears at the top; you can fix it or choose **Continue anyway**.
 
 Never type passwords, credentials, confidential client data, real customer records, or personal details about individual employees.
 

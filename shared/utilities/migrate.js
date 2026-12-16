@@ -5,8 +5,8 @@
  *  - A different MAJOR version cannot be loaded (older: no migration path;
  *    newer: the app must be updated).
  *  - An older MINOR version is upgraded one step at a time with the
- *    functions registered in `migrations`, keyed by "MAJOR.MINOR" of the
- *    version they upgrade FROM. Each returns the upgraded record.
+ *    functions registered in `migrations[recordType]`, keyed by "MAJOR.MINOR"
+ *    of the version they upgrade FROM. Each returns the upgraded record.
  *  - A newer MINOR version (same MAJOR) loads with a notice; any fields this
  *    app does not know are dropped and listed.
  */
@@ -15,10 +15,25 @@
 
   var VERSION_RE = /^(\d{1,4})\.(\d{1,4})\.(\d{1,4})$/;
 
-  /* Example of a future entry:
-   *   '1.0': function (rec) { rec.newSection = {}; rec.schemaVersion = '1.1.0'; return rec; }
-   */
-  var migrations = {};
+  /* Upgrade steps, by record type and the "MAJOR.MINOR" they upgrade FROM. */
+  var migrations = {
+    'client-intake': {
+      /* 1.0 -> 1.1: systems the AI may need to reach (interview guidance change). */
+      '1.0': function (rec) {
+        if (rec.platform && typeof rec.platform === 'object' && !Array.isArray(rec.platform)) {
+          if (rec.platform.systemsAccess === undefined) { rec.platform.systemsAccess = []; }
+          if (rec.platform.systemsNotes === undefined) { rec.platform.systemsNotes = ''; }
+        }
+        if (Array.isArray(rec.processes)) {
+          rec.processes.forEach(function (p) {
+            if (p && typeof p === 'object' && !Array.isArray(p) && p.systems === undefined) { p.systems = []; }
+          });
+        }
+        rec.schemaVersion = '1.1.0';
+        return rec;
+      }
+    }
+  };
 
   function parse(v) {
     var m = typeof v === 'string' ? VERSION_RE.exec(v) : null;
@@ -27,11 +42,11 @@
 
   /* Returns { record, notices, error }. `record` is a new object when migrated. */
   function migrate(raw, currentVersion, registry) {
-    registry = registry || migrations;
     var notices = [];
     if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) {
       return { record: null, notices: notices, error: 'The file does not contain a record.' };
     }
+    registry = registry || (Object.prototype.hasOwnProperty.call(migrations, raw.recordType) ? migrations[raw.recordType] : {});
     var cur = parse(currentVersion);
     var ver = parse(raw.schemaVersion);
     if (!ver) {
