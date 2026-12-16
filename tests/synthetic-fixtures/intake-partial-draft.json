@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "1.0.0",
+  "recordType": "client-intake",
+  "classification": "internal",
+  "engagementId": "TEST-2026-002",
+  "createdAt": "2026-12-16T15:00:00.000Z",
+  "updatedAt": "2026-12-16T15:00:00.000Z",
+  "preparedBy": "",
+  "revision": 0,
+  "status": "draft",
+  "revisionHistory": [],
+  "client": {
+    "organizationName": "",
+    "industryDescription": "",
+    "primaryContact": {
+      "name": "",
+      "role": "",
+      "email": "",
+      "phone": ""
+    },
+    "otherContacts": [],
+    "intakeDate": null,
+    "inquiryNotes": ""
+  },
+  "audience": {
+    "participantCount": {
+      "raw": "",
+      "kind": "",
+      "min": null,
+      "max": null
+    },
+    "roles": [],
+    "computerProficiency": "",
+    "aiFamiliarity": "",
+    "experienceDifferences": "",
+    "accessibilityConsiderations": {
+      "value": "",
+      "state": ""
+    },
+    "constraints": ""
+  },
+  "platform": {
+    "selected": "",
+    "otherName": "",
+    "additionalPlatforms": "",
+    "edition": {
+      "value": "",
+      "state": ""
+    },
+    "management": "",
+    "accountsProvisioned": "",
+    "currentUsage": "",
+    "permittedFeatures": {
+      "value": "",
+      "state": ""
+    },
+    "integrations": {
+      "value": "",
+      "state": ""
+    },
+    "itRestrictions": {
+      "value": "",
+      "state": ""
+    },
+    "sandboxAvailable": "",
+    "licensingFollowUp": {
+      "flag": false,
+      "note": ""
+    }
+  },
+  "processes": [
+    {
+      "id": "proc-fixture001",
+      "order": 1,
+      "name": "",
+      "roleTeam": "",
+      "frequency": "",
+      "frequencyNote": "",
+      "currentWorkflow": "",
+      "inputs": "",
+      "outputs": "",
+      "painPoints": "",
+      "aiOpportunities": "",
+      "desiredOutcome": "",
+      "toolsDependencies": "",
+      "restrictions": [],
+      "restrictionNotes": "",
+      "priority": "",
+      "baseline": {
+        "value": "",
+        "state": ""
+      }
+    },
+    {
+      "id": "proc-fixture002",
+      "order": 2,
+      "name": "",
+      "roleTeam": "",
+      "frequency": "",
+      "frequencyNote": "",
+      "currentWorkflow": "",
+      "inputs": "",
+      "outputs": "",
+      "painPoints": "",
+      "aiOpportunities": "",
+      "desiredOutcome": "",
+      "toolsDependencies": "",
+      "restrictions": [],
+      "restrictionNotes": "",
+      "priority": "",
+      "baseline": {
+        "value": "",
+        "state": ""
+      }
+    },
+    {
+      "id": "proc-fixture003",
+      "order": 3,
+      "name": "",
+      "roleTeam": "",
+      "frequency": "",
+      "frequencyNote": "",
+      "currentWorkflow": "",
+      "inputs": "",
+      "outputs": "",
+      "painPoints": "",
+      "aiOpportunities": "",
+      "desiredOutcome": "",
+      "toolsDependencies": "",
+      "restrictions": [],
+      "restrictionNotes": "",
+      "priority": "",
+      "baseline": {
+        "value": "",
+        "state": ""
+      }
+    }
+  ],
+  "objectives": {
+    "capabilitiesAfterTraining": "",
+    "priorityProcessIds": [],
+    "priorityOther": "",
+    "expectedBenefits": "",
+    "successDescription": "",
+    "outOfScope": ""
+  },
+  "logistics": {
+    "deliveryMode": "",
+    "location": {
+      "value": "",
+      "state": ""
+    },
+    "dateWindows": "",
+    "cohorts": {
+      "value": "",
+      "state": ""
+    },
+    "devices": {
+      "value": "",
+      "state": ""
+    },
+    "network": {
+      "value": "",
+      "state": ""
+    },
+    "requiredAccounts": {
+      "value": "",
+      "state": ""
+    },
+    "scheduleConstraints": "",
+    "accessibilityNeeds": {
+      "value": "",
+      "state": ""
+    },
+    "otherConsiderations": ""
+  },
+  "considerations": {
+    "aiPolicyExists": "",
+    "aiPolicySummary": "",
+    "privacyConcerns": "",
+    "sampleData": "",
+    "approvalsNeeded": {
+      "value": "",
+      "state": ""
+    },
+    "specialRequirements": "",
+    "knownRisks": "",
+    "openQuestions": [],
+    "otherNotes": ""
+  },
+  "assessment": {
+    "successIndicators": [],
+    "successIndicatorOther": "",
+    "methods": [],
+    "proficiencyStandard": "",
+    "proficiencyExpectations": "",
+    "documentation": [],
+    "documentationOther": "",
+    "followUp": {
+      "types": [],
+      "timing": "",
+      "timingOther": "",
+      "measures": ""
+    },
+    "observableIndicators": [],
+    "howClientRecognizesSuccess": ""
+  },
+  "handoff": {
+    "reviewer": "",
+    "reviewDate": null,
+    "assignedInstructor": "",
+    "notes": ""
+  }
+}

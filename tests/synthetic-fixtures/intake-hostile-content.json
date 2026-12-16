@@ -1,0 +1,288 @@
+{
+  "schemaVersion": "1.0.0",
+  "recordType": "client-intake",
+  "classification": "internal",
+  "engagementId": "TEST-2026-004",
+  "createdAt": "2026-12-16T15:00:00.000Z",
+  "updatedAt": "2026-12-16T16:20:00.000Z",
+  "preparedBy": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> SYNTHETIC Intake Person",
+  "revision": 2,
+  "status": "draft",
+  "revisionHistory": [
+    {
+      "revision": 1,
+      "savedAt": "2026-12-15T21:05:00.000Z",
+      "savedBy": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> SYNTHETIC Intake Person",
+      "note": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> First interview"
+    },
+    {
+      "revision": 2,
+      "savedAt": "2026-12-16T16:20:00.000Z",
+      "savedBy": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> SYNTHETIC Intake Person",
+      "note": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Added logistics after follow-up call"
+    }
+  ],
+  "client": {
+    "organizationName": "SYNTHETIC - <img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b>",
+    "industryDescription": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Fictional regional distributor of office and janitorial supplies, used only for testing.",
+    "primaryContact": {
+      "name": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Pat Example",
+      "role": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Operations Manager",
+      "email": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> pat.example@example.org",
+      "phone": "<img src=x onerror=\"window.__pwned=1\"><s"
+    },
+    "otherContacts": [
+      {
+        "id": "contact-fixture004",
+        "order": 1,
+        "name": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Lee Sample",
+        "role": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> IT Lead",
+        "email": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> lee.sample@example.org",
+        "phone": "<img src=x onerror=\"window.__pwned=1\"><s",
+        "purpose": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Licensing and account questions"
+      }
+    ],
+    "intakeDate": "2026-12-15",
+    "inquiryNotes": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Contacted SCTCC after a chamber of commerce event.\nWants training before the spring busy season."
+  },
+  "audience": {
+    "participantCount": {
+      "raw": "18-22",
+      "kind": "range",
+      "min": 18,
+      "max": 22
+    },
+    "roles": [
+      {
+        "id": "role-fixture005",
+        "order": 1,
+        "roleTeam": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Customer service",
+        "approxCount": "10"
+      },
+      {
+        "id": "role-fixture006",
+        "order": 2,
+        "roleTeam": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Purchasing",
+        "approxCount": "6"
+      }
+    ],
+    "computerProficiency": "mixed",
+    "aiFamiliarity": "some-tried",
+    "experienceDifferences": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> A few staff use AI at home; most have not tried it.",
+    "accessibilityConsiderations": {
+      "value": "",
+      "state": "unknown"
+    },
+    "constraints": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Customer service must keep phones covered; training in two groups."
+  },
+  "platform": {
+    "selected": "microsoft-copilot",
+    "otherName": "",
+    "additionalPlatforms": "",
+    "edition": {
+      "value": "",
+      "state": "unknown"
+    },
+    "management": "organization-managed",
+    "accountsProvisioned": "partly",
+    "currentUsage": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Managers have licenses; staff do not yet.",
+    "permittedFeatures": {
+      "value": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Chat in Outlook and Word. No external web content.",
+      "state": "answered"
+    },
+    "integrations": {
+      "value": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Microsoft 365",
+      "state": "answered"
+    },
+    "itRestrictions": {
+      "value": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> No customer account numbers in prompts.",
+      "state": "answered"
+    },
+    "sandboxAvailable": "no",
+    "licensingFollowUp": {
+      "flag": true,
+      "note": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Confirm which license staff will receive before training."
+    }
+  },
+  "processes": [
+    {
+      "id": "proc-fixture007",
+      "order": 1,
+      "name": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Weekly reorder summary",
+      "roleTeam": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Purchasing",
+      "frequency": "weekly",
+      "frequencyNote": "",
+      "currentWorkflow": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Export inventory report, review by hand, write an email to the purchasing lead.",
+      "inputs": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Inventory spreadsheet export (description only).",
+      "outputs": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Short summary email with items to reorder.",
+      "painPoints": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Takes most of Monday morning.",
+      "aiOpportunities": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Draft the summary from a sanitized table.",
+      "desiredOutcome": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Summary drafted in under 30 minutes and checked by a person.",
+      "toolsDependencies": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Excel, Outlook",
+      "restrictions": [
+        "human-review-required"
+      ],
+      "restrictionNotes": "",
+      "priority": "high",
+      "baseline": {
+        "value": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> About 3 hours per week, estimated by the manager.",
+        "state": "answered"
+      }
+    },
+    {
+      "id": "proc-fixture008",
+      "order": 2,
+      "name": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Customer email replies",
+      "roleTeam": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Customer service",
+      "frequency": "daily",
+      "frequencyNote": "",
+      "currentWorkflow": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Staff write replies from scratch.",
+      "inputs": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Customer questions (no real emails).",
+      "outputs": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Professional reply drafts.",
+      "painPoints": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Inconsistent tone.",
+      "aiOpportunities": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Draft and refine replies.",
+      "desiredOutcome": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Consistent, professional replies.",
+      "toolsDependencies": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Outlook",
+      "restrictions": [
+        "confidential-data",
+        "no-client-data-in-ai"
+      ],
+      "restrictionNotes": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Remove customer names before using AI.",
+      "priority": "medium",
+      "baseline": {
+        "value": "",
+        "state": "unknown"
+      }
+    },
+    {
+      "id": "proc-fixture009",
+      "order": 3,
+      "name": "",
+      "roleTeam": "",
+      "frequency": "",
+      "frequencyNote": "",
+      "currentWorkflow": "",
+      "inputs": "",
+      "outputs": "",
+      "painPoints": "",
+      "aiOpportunities": "",
+      "desiredOutcome": "",
+      "toolsDependencies": "",
+      "restrictions": [],
+      "restrictionNotes": "",
+      "priority": "",
+      "baseline": {
+        "value": "",
+        "state": ""
+      }
+    }
+  ],
+  "objectives": {
+    "capabilitiesAfterTraining": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Use Copilot to draft and check routine emails and summaries, and know what must not go into it.",
+    "priorityProcessIds": [
+      "proc-fixture007",
+      "proc-fixture008"
+    ],
+    "priorityOther": "",
+    "expectedBenefits": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Time saved on routine writing; more consistent tone.",
+    "successDescription": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Staff use it weekly without IT tickets.",
+    "outOfScope": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Programming and data analysis."
+  },
+  "logistics": {
+    "deliveryMode": "in-person",
+    "location": {
+      "value": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Client break room (fictional)",
+      "state": "answered"
+    },
+    "dateWindows": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> February, Tuesday or Thursday mornings.",
+    "cohorts": {
+      "value": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Two groups of about 10",
+      "state": "answered"
+    },
+    "devices": {
+      "value": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Company laptops",
+      "state": "answered"
+    },
+    "network": {
+      "value": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Guest Wi-Fi available",
+      "state": "answered"
+    },
+    "requiredAccounts": {
+      "value": "",
+      "state": "unknown"
+    },
+    "scheduleConstraints": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Not during month-end close.",
+    "accessibilityNeeds": {
+      "value": "",
+      "state": "not-applicable"
+    },
+    "otherConsiderations": ""
+  },
+  "considerations": {
+    "aiPolicyExists": "in-development",
+    "aiPolicySummary": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Draft policy bans customer data in public AI tools.",
+    "privacyConcerns": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Customer names and pricing.",
+    "sampleData": "synthetic-only",
+    "approvalsNeeded": {
+      "value": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Owner signs off on the training plan.",
+      "state": "answered"
+    },
+    "specialRequirements": "",
+    "knownRisks": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Licenses may not arrive in time.",
+    "openQuestions": [
+      {
+        "id": "q-fixture010",
+        "order": 1,
+        "question": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Which Copilot license will staff have?",
+        "owner": "client",
+        "notes": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> IT lead to confirm."
+      }
+    ],
+    "otherNotes": ""
+  },
+  "assessment": {
+    "successIndicators": [
+      "independent-task-completion",
+      "responsible-use",
+      "measurable-efficiency"
+    ],
+    "successIndicatorOther": "",
+    "methods": [
+      "practical-demonstration",
+      "self-assessment"
+    ],
+    "proficiencyStandard": "undecided",
+    "proficiencyExpectations": "",
+    "documentation": [
+      "attendance-record",
+      "certificate-participation",
+      "individual-results"
+    ],
+    "documentationOther": "",
+    "followUp": {
+      "types": [
+        "supervisor-feedback"
+      ],
+      "timing": "60-days",
+      "timingOther": "",
+      "measures": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Supervisor checklist of observed use."
+    },
+    "observableIndicators": [
+      {
+        "id": "ind-fixture011",
+        "order": 1,
+        "objective": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Faster reorder summaries",
+        "behavior": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Draft the weekly summary with Copilot and verify it",
+        "evidence": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Before/after drafts",
+        "measurement": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Time per summary against the 3-hour estimate"
+      }
+    ],
+    "howClientRecognizesSuccess": "<img src=x onerror=\"window.__pwned=1\"><script>window.__pwned=1</script><b>bold?</b> Purchasing finishes the summary before 10 a.m. Monday, and customer replies sound consistent."
+  },
+  "handoff": {
+    "reviewer": "",
+    "reviewDate": null,
+    "assignedInstructor": "",
+    "notes": ""
+  }
+}

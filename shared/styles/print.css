@@ -1,0 +1,62 @@
+/*
+ * Print stylesheet: turns the report into the internal PDF (decision D1).
+ * Loaded with media="print". Page numbers use CSS page margin boxes, which
+ * current Chrome and Edge print (decision D3). The app fills in the
+ * engagement ID and status lines at print time.
+ */
+@page {
+  size: letter;
+  margin: 0.85in 0.75in 0.85in 0.75in;
+  @top-left {
+    content: "SCTCC Continuing Education \2014  Client Training Intake \2014  INTERNAL";
+    font: 600 8.5pt system-ui, Arial, sans-serif;
+    color: #1b1f24;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font: 8.5pt system-ui, Arial, sans-serif;
+    color: #1b1f24;
+  }
+}
+@page {
+  @top-right { font: 8.5pt system-ui, Arial, sans-serif; color: #1b1f24; }
+  @bottom-left { font: 8.5pt system-ui, Arial, sans-serif; color: #1b1f24; }
+}
+
+html, body { background: #fff !important; color: #000 !important; }
+body { font-size: 10.5pt; line-height: 1.4; }
+
+/* Hide everything that is not the report. */
+.app-header, .section-nav, .skip-link, #live, dialog, .no-print, .screen-only,
+main > .panel { display: none !important; }
+.layout { display: block !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+main { display: block !important; }
+
+.report { border: none !important; padding: 0 !important; border-radius: 0 !important; }
+.report * { color: #000 !important; }
+.r-kicker { font-size: 10pt; }
+.r-title { font-size: 20pt; }
+.r-org { font-size: 14pt; }
+.r-section h2, .r-heading h2 { font-size: 13pt; }
+h3 { font-size: 11.5pt; }
+h4 { font-size: 11pt; }
+.r-cover { border-bottom: 2pt solid #000; }
+.r-notice { border: 1.5pt solid #000; }
+
+/* Keep headings with what follows; never split a label from its answer. */
+h2, h3, h4, .r-heading { break-after: avoid; page-break-after: avoid; }
+.r-row { break-inside: avoid; page-break-inside: avoid; border-bottom: 0.5pt solid #bbb; grid-template-columns: 2.1in 1fr; }
+.r-table thead { display: table-header-group; }
+.r-table tr { break-inside: avoid; page-break-inside: avoid; }
+.r-table th { background: #eee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.r-table th, .r-table td { border: 0.5pt solid #777; }
+.r-block { border-left: 2pt solid #000; }
+.value.muted, .muted { color: #444 !important; }
+.value.flag { font-weight: 700; }
+.value.long { white-space: pre-wrap; }
+.r-cover, .r-followup { break-after: auto; }
+.r-section { break-before: auto; }
+.blank-line { border-bottom: 0.75pt solid #000; min-height: 0.3in; }
+.blank-line.tall { min-height: 0.9in; }
+a { color: #000 !important; text-decoration: none; }
+.table-wrap { overflow: visible !important; }

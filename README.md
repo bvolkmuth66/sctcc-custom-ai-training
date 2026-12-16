@@ -8,7 +8,7 @@ This repository builds the **system for creating courses**. It is separate from 
 
 | Component | Folder | Status |
 | --- | --- | --- |
-| Client Training Intake app (Phase 1) | `apps/intake/` | Design spec in review |
+| Client Training Intake app (Phase 1) | `apps/intake/` | Built; in review |
 | Proposed Course Summary and Schedule app (Phase 2) | `apps/proposal/` | Not started |
 | Course development framework (Phase 3) | `curriculum-framework/` | Not started |
 | Integration, guides, QA (Phase 4) | `docs/`, `tests/` | Not started |
@@ -27,3 +27,16 @@ Both apps are static HTML/CSS/JavaScript pages. They run in the browser, need no
 - [DECISION_LOG.md](DECISION_LOG.md): approved decisions
 - [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md): deliverables and review state
 - [CHANGELOG.md](CHANGELOG.md): change history
+
+## Running the intake app
+
+Open `apps/intake/index.html` in current Chrome or Edge. See the [intake user guide](docs/user-guides/intake-user-guide.md).
+
+## Tests
+
+```sh
+node tests/unit-tests.js          # validation, import, migration, schema (no dependencies)
+node tests/browser-tests.js       # full app in Chrome; needs Playwright (npm install --no-save playwright)
+```
+
+Results: [tests/intake-test-plan.md](tests/intake-test-plan.md).

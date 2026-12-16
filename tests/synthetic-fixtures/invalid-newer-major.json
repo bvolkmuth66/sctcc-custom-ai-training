@@ -1,0 +1,288 @@
+{
+  "schemaVersion": "2.0.0",
+  "recordType": "client-intake",
+  "classification": "internal",
+  "engagementId": "TEST-2026-001",
+  "createdAt": "2026-12-16T15:00:00.000Z",
+  "updatedAt": "2026-12-16T16:20:00.000Z",
+  "preparedBy": "SYNTHETIC Intake Person",
+  "revision": 2,
+  "status": "intake-complete",
+  "revisionHistory": [
+    {
+      "revision": 1,
+      "savedAt": "2026-12-15T21:05:00.000Z",
+      "savedBy": "SYNTHETIC Intake Person",
+      "note": "First interview"
+    },
+    {
+      "revision": 2,
+      "savedAt": "2026-12-16T16:20:00.000Z",
+      "savedBy": "SYNTHETIC Intake Person",
+      "note": "Added logistics after follow-up call"
+    }
+  ],
+  "client": {
+    "organizationName": "SYNTHETIC - Northstar Example Supply Co.",
+    "industryDescription": "Fictional regional distributor of office and janitorial supplies, used only for testing.",
+    "primaryContact": {
+      "name": "Pat Example",
+      "role": "Operations Manager",
+      "email": "pat.example@example.org",
+      "phone": "(320) 555-0100"
+    },
+    "otherContacts": [
+      {
+        "id": "contact-fixture004",
+        "order": 1,
+        "name": "Lee Sample",
+        "role": "IT Lead",
+        "email": "lee.sample@example.org",
+        "phone": "320-555-0101 ext 22",
+        "purpose": "Licensing and account questions"
+      }
+    ],
+    "intakeDate": "2026-12-15",
+    "inquiryNotes": "Contacted SCTCC after a chamber of commerce event.\nWants training before the spring busy season."
+  },
+  "audience": {
+    "participantCount": {
+      "raw": "18-22",
+      "kind": "range",
+      "min": 18,
+      "max": 22
+    },
+    "roles": [
+      {
+        "id": "role-fixture005",
+        "order": 1,
+        "roleTeam": "Customer service",
+        "approxCount": "10"
+      },
+      {
+        "id": "role-fixture006",
+        "order": 2,
+        "roleTeam": "Purchasing",
+        "approxCount": "6"
+      }
+    ],
+    "computerProficiency": "mixed",
+    "aiFamiliarity": "some-tried",
+    "experienceDifferences": "A few staff use AI at home; most have not tried it.",
+    "accessibilityConsiderations": {
+      "value": "",
+      "state": "unknown"
+    },
+    "constraints": "Customer service must keep phones covered; training in two groups."
+  },
+  "platform": {
+    "selected": "microsoft-copilot",
+    "otherName": "",
+    "additionalPlatforms": "",
+    "edition": {
+      "value": "",
+      "state": "unknown"
+    },
+    "management": "organization-managed",
+    "accountsProvisioned": "partly",
+    "currentUsage": "Managers have licenses; staff do not yet.",
+    "permittedFeatures": {
+      "value": "Chat in Outlook and Word. No external web content.",
+      "state": "answered"
+    },
+    "integrations": {
+      "value": "Microsoft 365",
+      "state": "answered"
+    },
+    "itRestrictions": {
+      "value": "No customer account numbers in prompts.",
+      "state": "answered"
+    },
+    "sandboxAvailable": "no",
+    "licensingFollowUp": {
+      "flag": true,
+      "note": "Confirm which license staff will receive before training."
+    }
+  },
+  "processes": [
+    {
+      "id": "proc-fixture007",
+      "order": 1,
+      "name": "Weekly reorder summary",
+      "roleTeam": "Purchasing",
+      "frequency": "weekly",
+      "frequencyNote": "",
+      "currentWorkflow": "Export inventory report, review by hand, write an email to the purchasing lead.",
+      "inputs": "Inventory spreadsheet export (description only).",
+      "outputs": "Short summary email with items to reorder.",
+      "painPoints": "Takes most of Monday morning.",
+      "aiOpportunities": "Draft the summary from a sanitized table.",
+      "desiredOutcome": "Summary drafted in under 30 minutes and checked by a person.",
+      "toolsDependencies": "Excel, Outlook",
+      "restrictions": [
+        "human-review-required"
+      ],
+      "restrictionNotes": "",
+      "priority": "high",
+      "baseline": {
+        "value": "About 3 hours per week, estimated by the manager.",
+        "state": "answered"
+      }
+    },
+    {
+      "id": "proc-fixture008",
+      "order": 2,
+      "name": "Customer email replies",
+      "roleTeam": "Customer service",
+      "frequency": "daily",
+      "frequencyNote": "",
+      "currentWorkflow": "Staff write replies from scratch.",
+      "inputs": "Customer questions (no real emails).",
+      "outputs": "Professional reply drafts.",
+      "painPoints": "Inconsistent tone.",
+      "aiOpportunities": "Draft and refine replies.",
+      "desiredOutcome": "Consistent, professional replies.",
+      "toolsDependencies": "Outlook",
+      "restrictions": [
+        "confidential-data",
+        "no-client-data-in-ai"
+      ],
+      "restrictionNotes": "Remove customer names before using AI.",
+      "priority": "medium",
+      "baseline": {
+        "value": "",
+        "state": "unknown"
+      }
+    },
+    {
+      "id": "proc-fixture009",
+      "order": 3,
+      "name": "",
+      "roleTeam": "",
+      "frequency": "",
+      "frequencyNote": "",
+      "currentWorkflow": "",
+      "inputs": "",
+      "outputs": "",
+      "painPoints": "",
+      "aiOpportunities": "",
+      "desiredOutcome": "",
+      "toolsDependencies": "",
+      "restrictions": [],
+      "restrictionNotes": "",
+      "priority": "",
+      "baseline": {
+        "value": "",
+        "state": ""
+      }
+    }
+  ],
+  "objectives": {
+    "capabilitiesAfterTraining": "Use Copilot to draft and check routine emails and summaries, and know what must not go into it.",
+    "priorityProcessIds": [
+      "proc-fixture007",
+      "proc-fixture008"
+    ],
+    "priorityOther": "",
+    "expectedBenefits": "Time saved on routine writing; more consistent tone.",
+    "successDescription": "Staff use it weekly without IT tickets.",
+    "outOfScope": "Programming and data analysis."
+  },
+  "logistics": {
+    "deliveryMode": "in-person",
+    "location": {
+      "value": "Client break room (fictional)",
+      "state": "answered"
+    },
+    "dateWindows": "February, Tuesday or Thursday mornings.",
+    "cohorts": {
+      "value": "Two groups of about 10",
+      "state": "answered"
+    },
+    "devices": {
+      "value": "Company laptops",
+      "state": "answered"
+    },
+    "network": {
+      "value": "Guest Wi-Fi available",
+      "state": "answered"
+    },
+    "requiredAccounts": {
+      "value": "",
+      "state": "unknown"
+    },
+    "scheduleConstraints": "Not during month-end close.",
+    "accessibilityNeeds": {
+      "value": "",
+      "state": "not-applicable"
+    },
+    "otherConsiderations": ""
+  },
+  "considerations": {
+    "aiPolicyExists": "in-development",
+    "aiPolicySummary": "Draft policy bans customer data in public AI tools.",
+    "privacyConcerns": "Customer names and pricing.",
+    "sampleData": "synthetic-only",
+    "approvalsNeeded": {
+      "value": "Owner signs off on the training plan.",
+      "state": "answered"
+    },
+    "specialRequirements": "",
+    "knownRisks": "Licenses may not arrive in time.",
+    "openQuestions": [
+      {
+        "id": "q-fixture010",
+        "order": 1,
+        "question": "Which Copilot license will staff have?",
+        "owner": "client",
+        "notes": "IT lead to confirm."
+      }
+    ],
+    "otherNotes": ""
+  },
+  "assessment": {
+    "successIndicators": [
+      "independent-task-completion",
+      "responsible-use",
+      "measurable-efficiency"
+    ],
+    "successIndicatorOther": "",
+    "methods": [
+      "practical-demonstration",
+      "self-assessment"
+    ],
+    "proficiencyStandard": "undecided",
+    "proficiencyExpectations": "",
+    "documentation": [
+      "attendance-record",
+      "certificate-participation",
+      "individual-results"
+    ],
+    "documentationOther": "",
+    "followUp": {
+      "types": [
+        "supervisor-feedback"
+      ],
+      "timing": "60-days",
+      "timingOther": "",
+      "measures": "Supervisor checklist of observed use."
+    },
+    "observableIndicators": [
+      {
+        "id": "ind-fixture011",
+        "order": 1,
+        "objective": "Faster reorder summaries",
+        "behavior": "Draft the weekly summary with Copilot and verify it",
+        "evidence": "Before/after drafts",
+        "measurement": "Time per summary against the 3-hour estimate"
+      }
+    ],
+    "howClientRecognizesSuccess": "Purchasing finishes the summary before 10 a.m. Monday, and customer replies sound consistent."
+  },
+  "handoff": {
+    "reviewer": "",
+    "reviewDate": null,
+    "assignedInstructor": "",
+    "notes": ""
+  }
+}

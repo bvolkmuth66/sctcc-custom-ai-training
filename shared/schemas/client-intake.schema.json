@@ -1,0 +1,1153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bvolkmuth66/sctcc-custom-ai-training/shared/schemas/client-intake.schema.json",
+  "title": "SCTCC Client Training Intake record",
+  "description": "Generated from apps/intake/intake-fields.js by tests/tools/generate-schema.js. Do not edit by hand.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "recordType"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "const": "1.0.0"
+    },
+    "recordType": {
+      "const": "client-intake"
+    },
+    "classification": {
+      "const": "internal"
+    },
+    "createdAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "needs-follow-up",
+        "intake-complete"
+      ]
+    },
+    "revisionHistory": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "savedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "savedBy": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      }
+    },
+    "engagementId": {
+      "type": "string",
+      "maxLength": 40,
+      "title": "Engagement ID"
+    },
+    "client": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "organizationName": {
+          "type": "string",
+          "maxLength": 200,
+          "title": "Organization name"
+        },
+        "industryDescription": {
+          "type": "string",
+          "maxLength": 5000,
+          "title": "Industry / business description"
+        },
+        "primaryContact": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "maxLength": 200,
+              "title": "Primary contact name"
+            },
+            "role": {
+              "type": "string",
+              "maxLength": 200,
+              "title": "Primary contact role / title"
+            },
+            "email": {
+              "type": "string",
+              "maxLength": 200,
+              "title": "Primary contact email"
+            },
+            "phone": {
+              "type": "string",
+              "maxLength": 40,
+              "title": "Primary contact phone"
+            }
+          }
+        },
+        "otherContacts": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "order"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,40}$"
+              },
+              "order": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 200,
+                "title": "Name"
+              },
+              "role": {
+                "type": "string",
+                "maxLength": 200,
+                "title": "Role"
+              },
+              "email": {
+                "type": "string",
+                "maxLength": 200,
+                "title": "Email"
+              },
+              "phone": {
+                "type": "string",
+                "maxLength": 40,
+                "title": "Phone"
+              },
+              "purpose": {
+                "type": "string",
+                "maxLength": 200,
+                "title": "Purpose of contact"
+              }
+            }
+          },
+          "title": "Other contacts"
+        },
+        "intakeDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "title": "Intake date"
+        },
+        "inquiryNotes": {
+          "type": "string",
+          "maxLength": 5000,
+          "title": "How the inquiry arrived / inquiry notes"
+        }
+      }
+    },
+    "preparedBy": {
+      "type": "string",
+      "maxLength": 200,
+      "title": "Intake person (preparer)"
+    },
+    "audience": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "participantCount": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "raw",
+            "kind",
+            "min",
+            "max"
+          ],
+          "properties": {
+            "raw": {
+              "type": "string",
+              "maxLength": 20
+            },
+            "kind": {
+              "enum": [
+                "",
+                "exact",
+                "range",
+                "unknown"
+              ]
+            },
+            "min": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "max": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "maximum": 10000
+            }
+          },
+          "title": "Approximate number of participants"
+        },
+        "roles": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "order"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,40}$"
+              },
+              "order": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "roleTeam": {
+                "type": "string",
+                "maxLength": 200,
+                "title": "Role or team"
+              },
+              "approxCount": {
+                "type": "string",
+                "maxLength": 200,
+                "title": "Approximate count"
+              }
+            }
+          },
+          "title": "Departments / job roles"
+        },
+        "computerProficiency": {
+          "enum": [
+            "",
+            "beginner",
+            "mixed",
+            "comfortable",
+            "advanced",
+            "unknown"
+          ],
+          "title": "Basic computer proficiency"
+        },
+        "aiFamiliarity": {
+          "enum": [
+            "",
+            "none",
+            "some-tried",
+            "regular-users",
+            "mixed",
+            "unknown"
+          ],
+          "title": "Existing AI familiarity"
+        },
+        "experienceDifferences": {
+          "type": "string",
+          "maxLength": 5000,
+          "title": "Differences in learner experience"
+        },
+        "accessibilityConsiderations": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "state"
+          ],
+          "properties": {
+            "value": {
+              "type": "string",
+              "maxLength": 5000
+            },
+            "state": {
+              "enum": [
+                "",
+                "answered",
+                "unknown",
+                "not-applicable"
+              ]
+            }
+          },
+          "title": "Accessibility or accommodation considerations"
+        },
+        "constraints": {
+          "type": "string",
+          "maxLength": 5000,
+          "title": "Other audience constraints"
+        }
+      }
+    },
+    "platform": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "selected": {
+          "enum": [
+            "",
+            "chatgpt",
+            "microsoft-copilot",
+            "google-gemini",
+            "claude",
+            "other",
+            "undecided"
+          ],
+          "title": "Client-selected AI platform"
+        },
+        "otherName": {
+          "type": "string",
+          "maxLength": 200,
+          "title": "Other platform name"
+        },
+        "additionalPlatforms": {
+          "type": "string",
+          "maxLength": 5000,
+          "title": "Additional platforms in use"
+        },
+        "edition": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "state"
+          ],
+          "properties": {
+            "value": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "state": {
+              "enum": [
+                "",
+                "answered",
+                "unknown"
+              ]
+            }
+          },
+          "title": "Edition / license"
+        },
+        "management": {
+          "enum": [
+            "",
+            "consumer",
+            "organization-managed",
+            "mixed",
+            "unknown"
+          ],
+          "title": "Consumer or organization-managed"
+        },
+        "accountsProvisioned": {
+          "enum": [
+            "",
+            "yes",
+            "partly",
+            "no",
+            "unknown"
+          ],
+          "title": "Accounts already provisioned for trainees"
+        },
+        "currentUsage": {
+          "type": "string",
+          "maxLength": 5000,
+          "title": "Current usage"
+        },
+        "permittedFeatures": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "state"
+          ],
+          "properties": {
+            "value": {
+              "type": "string",
+              "maxLength": 5000
+            },
+            "state": {
+              "enum": [
+                "",
+                "answered",
+                "unknown"
+              ]
+            }
+          },
+          "title": "Permitted features"
+        },
+        "integrations": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "state"
+          ],
+          "properties": {
+            "value": {
+              "type": "string",
+              "maxLength": 5000
+            },
+            "state": {
+              "enum": [
+                "",
+                "answered",
+                "unknown",
+                "not-applicable"
+              ]
+            }
+          },
+          "title": "Integrations in use"
+        },
+        "itRestrictions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "state"
+          ],
+          "properties": {
+            "value": {
+              "type": "string",
+              "maxLength": 5000
+            },
+            "state": {
+              "enum": [
+                "",
+                "answered",
+                "unknown"
+              ]
+            }
+          },
+          "title": "IT restrictions"
+        },
+        "sandboxAvailable": {
+          "enum": [
+            "",
+            "yes",
+            "no",
+            "unknown"
+          ],
+          "title": "Sandbox / test environment available"
+        },
+        "licensingFollowUp": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "flag",
+            "note"
+          ],
+          "properties": {
+            "flag": {
+              "type": "boolean"
+            },
+            "note": {
+              "type": "string",
+              "maxLength": 5000
+            }
+          },
+          "title": "Licensing needs follow-up"
+        }
+      }
+    },
+    "processes": {
+      "type": "array",
+      "maxItems": 25,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "order"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,40}$"
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Process name"
+          },
+          "roleTeam": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Affected role / team"
+          },
+          "frequency": {
+            "enum": [
+              "",
+              "daily",
+              "weekly",
+              "monthly",
+              "occasional",
+              "unknown"
+            ],
+            "title": "Frequency"
+          },
+          "frequencyNote": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Frequency note"
+          },
+          "currentWorkflow": {
+            "type": "string",
+            "maxLength": 5000,
+            "title": "Current workflow"
+          },
+          "inputs": {
+            "type": "string",
+            "maxLength": 5000,
+            "title": "Typical inputs"
+          },
+          "outputs": {
+            "type": "string",
+            "maxLength": 5000,
+            "title": "Desired outputs"
+          },
+          "painPoints": {
+            "type": "string",
+            "maxLength": 5000,
+            "title": "Bottlenecks / pain points"
+          },
+          "aiOpportunities": {
+            "type": "string",
+            "maxLength": 5000,
+            "title": "Opportunities for AI assistance"
+          },
+          "desiredOutcome": {
+            "type": "string",
+            "maxLength": 5000,
+            "title": "Desired improvement or observable outcome"
+          },
+          "toolsDependencies": {
+            "type": "string",
+            "maxLength": 5000,
+            "title": "Existing tools / systems and dependencies"
+          },
+          "restrictions": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "confidential-data",
+                "regulated-data",
+                "human-review-required",
+                "no-client-data-in-ai",
+                "other"
+              ]
+            },
+            "title": "Restrictions"
+          },
+          "restrictionNotes": {
+            "type": "string",
+            "maxLength": 5000,
+            "title": "Restriction notes"
+          },
+          "priority": {
+            "enum": [
+              "",
+              "high",
+              "medium",
+              "low",
+              "undecided"
+            ],
+            "title": "Priority"
+          },
+          "baseline": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "value",
+              "state"
+            ],
+            "properties": {
+              "value": {
+                "type": "string",
+                "maxLength": 5000
+              },
+              "state": {
+                "enum": [
+                  "",
+                  "answered",
+                  "unknown",
+                  "not-applicable"
+                ]
+              }
+            },
+            "title": "Known baseline measure"
+          }
+        }
+      },
+      "title": "Process entries"
+    },
+    "objectives": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "capabilitiesAfterTraining": {
+          "type": "string",
+          "maxLength": 5000,
+          "title": "What employees should be able to do after training"
+        },
+        "priorityProcessIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,40}$"
+          },
+          "title": "Priority use cases (from section 4)"
+        },
+        "priorityOther": {
+          "type": "string",
+          "maxLength": 5000,
+          "title": "Other priority use cases"
+        },
+        "expectedBenefits": {
+          "type": "string",
+          "maxLength": 5000,
+          "title": "Expected benefits"
+        },
+        "successDescription": {
+          "type": "string",
+          "maxLength": 5000,
+          "title": "What success looks like to the client"
+        },
+        "outOfScope": {
+          "type": "string",
+          "maxLength": 5000,
+          "title": "Topics explicitly out of scope"
+        }
+      }
+    },
+    "logistics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "deliveryMode": {
+          "enum": [
+            "",
+            "in-person",
+            "live-online",
+            "hybrid",
+            "undecided"
+          ],
+          "title": "Preferred delivery mode"
+        },
+        "location": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "state"
+          ],
+          "properties": {
+            "value": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "state": {
+              "enum": [
+                "",
+                "answered",
+                "not-applicable"
+              ]
+            }
+          },
+          "title": "Location"
+        },
+        "dateWindows": {
+          "type": "string",
+          "maxLength": 5000,
+          "title": "Possible dates or time windows"
+        },
+        "cohorts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "state"
+          ],
+          "properties": {
+            "value": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "state": {
+              "enum": [
+                "",
+                "answered",
+                "unknown"
+              ]
+            }
+          },
+          "title": "Preferred cohort size / number of cohorts"
+        },
+        "devices": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "state"
+          ],
+          "properties": {
+            "value": {
+              "type": "string",
+              "maxLength": 5000
+            },
+            "state": {
+              "enum": [
+                "",
+                "answered",
+                "unknown"
+              ]
+            }
+          },
+          "title": "Devices available to trainees"
+        },
+        "network": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "state"
+          ],
+          "properties": {
+            "value": {
+              "type": "string",
+              "maxLength": 5000
+            },
+            "state": {
+              "enum": [
+                "",
+                "answered",
+                "unknown"
+              ]
+            }
+          },
+          "title": "Network / Wi-Fi availability"
+        },
+        "requiredAccounts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "state"
+          ],
+          "properties": {
+            "value": {
+              "type": "string",
+              "maxLength": 5000
+            },
+            "state": {
+              "enum": [
+                "",
+                "answered",
+                "unknown"
+              ]
+            }
+          },
+          "title": "Accounts trainees will need"
+        },
+        "scheduleConstraints": {
+          "type": "string",
+          "maxLength": 5000,
+          "title": "Scheduling constraints"
+        },
+        "accessibilityNeeds": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "state"
+          ],
+          "properties": {
+            "value": {
+              "type": "string",
+              "maxLength": 5000
+            },
+            "state": {
+              "enum": [
+                "",
+                "answered",
+                "unknown",
+                "not-applicable"
+              ]
+            }
+          },
+          "title": "Accessibility needs for the session"
+        },
+        "otherConsiderations": {
+          "type": "string",
+          "maxLength": 5000,
+          "title": "Other operational considerations"
+        }
+      }
+    },
+    "considerations": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "aiPolicyExists": {
+          "enum": [
+            "",
+            "yes",
+            "no",
+            "in-development",
+            "unknown"
+          ],
+          "title": "Organizational AI policy exists"
+        },
+        "aiPolicySummary": {
+          "type": "string",
+          "maxLength": 5000,
+          "title": "AI policy restrictions summary"
+        },
+        "privacyConcerns": {
+          "type": "string",
+          "maxLength": 5000,
+          "title": "Privacy / confidentiality concerns"
+        },
+        "sampleData": {
+          "enum": [
+            "",
+            "synthetic-only",
+            "sanitized-client-examples",
+            "public-data",
+            "undecided"
+          ],
+          "title": "Sample data permitted for training"
+        },
+        "approvalsNeeded": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "state"
+          ],
+          "properties": {
+            "value": {
+              "type": "string",
+              "maxLength": 5000
+            },
+            "state": {
+              "enum": [
+                "",
+                "answered",
+                "unknown"
+              ]
+            }
+          },
+          "title": "Approvals needed (client side)"
+        },
+        "specialRequirements": {
+          "type": "string",
+          "maxLength": 5000,
+          "title": "Special requirements"
+        },
+        "knownRisks": {
+          "type": "string",
+          "maxLength": 5000,
+          "title": "Known risks"
+        },
+        "openQuestions": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "order"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,40}$"
+              },
+              "order": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "question": {
+                "type": "string",
+                "maxLength": 200,
+                "title": "Question"
+              },
+              "owner": {
+                "enum": [
+                  "",
+                  "sctcc",
+                  "client"
+                ],
+                "title": "Who will answer"
+              },
+              "notes": {
+                "type": "string",
+                "maxLength": 5000,
+                "title": "Notes"
+              }
+            }
+          },
+          "title": "Unanswered questions for follow-up"
+        },
+        "otherNotes": {
+          "type": "string",
+          "maxLength": 5000,
+          "title": "Other notes"
+        }
+      }
+    },
+    "assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "successIndicators": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "basic-understanding",
+              "independent-task-completion",
+              "improved-confidence",
+              "application-to-processes",
+              "responsible-use",
+              "measurable-efficiency",
+              "completion-documentation",
+              "other",
+              "not-yet-determined"
+            ]
+          },
+          "title": "A. Desired indicators of success"
+        },
+        "successIndicatorOther": {
+          "type": "string",
+          "maxLength": 200,
+          "title": "Other indicator"
+        },
+        "methods": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "no-formal-assessment",
+              "informal-checks",
+              "pre-post-assessment",
+              "practical-demonstration",
+              "scenario-based",
+              "final-project",
+              "self-assessment",
+              "supervisor-observation",
+              "not-sure"
+            ]
+          },
+          "title": "B. Preferred assessment methods"
+        },
+        "proficiencyStandard": {
+          "enum": [
+            "",
+            "yes",
+            "no",
+            "undecided"
+          ],
+          "title": "B. Minimum proficiency standard desired"
+        },
+        "proficiencyExpectations": {
+          "type": "string",
+          "maxLength": 5000,
+          "title": "Proficiency expectations"
+        },
+        "documentation": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "attendance-record",
+              "certificate-participation",
+              "certificate-completion",
+              "individual-results",
+              "aggregate-results",
+              "skills-summary",
+              "evaluation-summary",
+              "further-training",
+              "none",
+              "other"
+            ]
+          },
+          "title": "C. Requested documentation"
+        },
+        "documentationOther": {
+          "type": "string",
+          "maxLength": 200,
+          "title": "Other documentation"
+        },
+        "followUp": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "types": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "none",
+                  "participant-survey",
+                  "supervisor-feedback",
+                  "workplace-task-review",
+                  "process-improvement-evaluation",
+                  "undecided"
+                ]
+              },
+              "title": "D. Follow-up evaluation"
+            },
+            "timing": {
+              "enum": [
+                "",
+                "30-days",
+                "60-days",
+                "90-days",
+                "other"
+              ],
+              "title": "Preferred follow-up timing"
+            },
+            "timingOther": {
+              "type": "string",
+              "maxLength": 200,
+              "title": "Other timing"
+            },
+            "measures": {
+              "type": "string",
+              "maxLength": 5000,
+              "title": "Desired follow-up measures"
+            }
+          }
+        },
+        "observableIndicators": {
+          "type": "array",
+          "maxItems": 25,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "order"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,40}$"
+              },
+              "order": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "objective": {
+                "type": "string",
+                "maxLength": 1000,
+                "title": "Client objective"
+              },
+              "behavior": {
+                "type": "string",
+                "maxLength": 1000,
+                "title": "Task or behavior"
+              },
+              "evidence": {
+                "type": "string",
+                "maxLength": 1000,
+                "title": "Evidence"
+              },
+              "measurement": {
+                "type": "string",
+                "maxLength": 1000,
+                "title": "Possible measurement"
+              }
+            }
+          },
+          "title": "E. Observable success indicators"
+        },
+        "howClientRecognizesSuccess": {
+          "type": "string",
+          "maxLength": 5000,
+          "title": "How the client will recognize successful training"
+        }
+      }
+    },
+    "handoff": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewer": {
+          "type": "string",
+          "maxLength": 200,
+          "title": "Reviewed by (manager)"
+        },
+        "reviewDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "title": "Review date"
+        },
+        "assignedInstructor": {
+          "type": "string",
+          "maxLength": 200,
+          "title": "Assigned instructor"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 5000,
+          "title": "Handoff notes"
+        }
+      }
+    }
+  }
+}
