@@ -18,7 +18,7 @@ Run on 2026-12-16 against branch `phase1-intake-app`, using only the synthetic r
 | T7 | Hostile content | Fixture with `<script>`, `<img onerror>`, and `<b>` in every text field: shown as literal text, nothing executed, no elements created. Prototype-pollution keys ignored (unit). | Pass |
 | T8 | Migration | Unit: a test 1.0 → 1.1 step runs with a notice; missing step, older major, newer major, and missing version handled. No real migration exists yet (schema 1.0.0). | Pass |
 | T9 | Long text | 25 processes and every long field at 5,000 characters: 25 process blocks print, every answer prints through its final word (counted for all 257 long answers). | Pass |
-| T10 | PDF layout | Long record printed 40+ pages; INTERNAL header, engagement ID, and "Page X of Y" on every page. Full record: every section, follow-up summary, handoff, and revision history present; no buttons printed. | Pass |
+| T10 | PDF layout | Long record printed 543 pages (about 1.3 million characters); INTERNAL header, engagement ID, and "Page X of Y" on every page. Full record: every section, follow-up summary, handoff, and revision history present; no buttons printed. | Pass |
 | T11 | Unsaved changes | Editing shows "Unsaved changes"; Load Draft and New intake ask first; closing the tab triggers the browser's leave-page warning. | Pass |
 | T12 | Privacy | Full session (new, load, save, print): zero network requests beyond the page's own local files, no console output, empty localStorage, sessionStorage, cookies, and IndexedDB. | Pass |
 | T13 | Hosting | Works from `file://` and over HTTP (local server standing in for GitHub Pages) with the Content Security Policy on. | Pass |
