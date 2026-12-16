@@ -1,0 +1,11 @@
+# Guard against committing real client records.
+# Real intake/proposal files belong in an SCTCC-approved location, never here.
+*.pdf
+records/
+client-records/
+exports/
+# Allow synthetic fixtures explicitly
+!tests/synthetic-fixtures/**
+
+.DS_Store
+Thumbs.db
